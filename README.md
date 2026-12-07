@@ -1,43 +1,39 @@
-# Obstacle Detector Car with Two Sensors
+# Obstacle detector car with two sensors
 
-This repository provides the necessary instructions and code to build an Arduino-based obstacle detection car using two ultrasonic sensors to avoid obstacles.
+Autonomous obstacle-avoidance robot car built on Arduino Uno using an H-bridge motor driver, four DC motors, and two HC-SR04 ultrasonic sensors.
 
-## Required Components
+## Required hardware
 
-Here is the list of components you'll need for this project:
+- Arduino Uno
+- L298N or compatible H-bridge motor driver
+- 4 DC motors with chassis and wheels
+- 2 HC-SR04 ultrasonic sensors (front left and front right)
+- Battery power supply (12V to motor driver, shared ground with Arduino)
 
-- **Arduino Uno**
-- **Motor Driver**
-- **4 DC Motors**
-- **2 Ultrasonic Sensors (HC-SR04)**
-- **Car Chassis and Tyres**
-- **Power Supply/Battery**
+## Pinout
 
-## Circuit Connections
+| Component | Signal | Arduino pin |
+|---|---|---|
+| Sensor 1 (front left) | trig1 | 4 |
+| Sensor 1 (front left) | echo1 | 7 |
+| Sensor 2 (front right) | trig2 | 11 |
+| Sensor 2 (front right) | echo2 | 3 |
+| Motor driver | in1 | 5 |
+| Motor driver | in2 | 6 |
+| Motor driver | in3 | 9 |
+| Motor driver | in4 | 10 |
 
-### Ultrasonic Sensors to Arduino:
+## Obstacle avoidance behavior
 
-- **Sensor 1 (Front Left)**
-  - `Trig1` to pin 4
-  - `Echo1` to pin 7
-- **Sensor 2 (Front Right)**
-  - `Trig2` to pin 11
-  - `Echo2` to pin 3
+Every 300 ms, `obstacle_detector_car.ino` measures both front sensors (`d1` and `d2`, in centimeters) and logs readings over Serial at 9600 baud:
 
-### Motor Driver to Arduino:
+- `d1 > 20` and `d2 > 20`: drives forward.
+- `d1 <= 20` and `d2 > 20`: stops briefly and steers away from the left obstacle.
+- `d1 > 20` and `d2 <= 20`: stops briefly and steers away from the right obstacle.
+- `d1 <= 10` and `d2 <= 10`: reverses briefly to clear front obstacles.
 
-- Motor A (Front Left):
-  - `IN1` to pin 5
-  - `IN2` to pin 6
-- Motor B (Back Left):
-  - `IN3` to pin 9
-  - `IN4` to pin 10
+## Upload
 
-### Power Supply:
-
-- 12V to the motor driver.
-- Ground to battery ground.
-
-## Code
-
-The code for controlling the car based on obstacle distance detection from the two ultrasonic sensors is provided in the `obstacle_detector_car.ino` file.
+1. Open `obstacle_detector_car.ino` in the Arduino IDE.
+2. Select Arduino Uno and its serial port, then upload the sketch.
+3. Disconnect USB and power the car from the battery pack.
